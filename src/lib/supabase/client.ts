@@ -1,11 +1,6 @@
-/* eslint-disable prettier/prettier */
-/// <reference types="vite/client" />
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { supabase } from "@/integrations/supabase/client";
 
-import { createBrowserClient } from "@supabase/ssr";
-
-export function createClient() {
-  return createBrowserClient(
-    import.meta.env["VITE_SUPABASE_URL"],
-    import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"],
-  );
+export function createClient(): SupabaseClient {
+  return supabase as unknown as SupabaseClient;
 }
